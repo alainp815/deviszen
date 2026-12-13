@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevisZen — Gestion simple</title>
+<style>
+:root{--ink:#172033;--muted:#697386;--line:#e6e9f0;--bg:#f5f7fb;--blue:#5b5ce2;--blue2:#4849c8;--green:#13865b;--red:#c44949}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:650;background:var(--blue);color:#fff}button:hover{background:var(--blue2)}button.secondary{background:#eef0ff;color:#4546bd}button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}button.danger{background:#fff0f0;color:var(--red)}
+header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:3}
+.brand{font-size:20px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--blue)}.tag{font-size:11px;color:var(--green);background:#e8f7f0;padding:4px 8px;border-radius:20px;margin-left:8px}
+.wrap{max-width:1180px;margin:28px auto;padding:0 20px}.hero{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;gap:15px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}h1{font-size:29px;letter-spacing:-1px;margin:4px 0}.sub{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:8px;letter-spacing:-.8px}.stat em{font-style:normal;color:var(--green);font-size:12px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:18px;margin-top:18px}.nav{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;height:max-content}.nav button{display:flex;width:100%;text-align:left;background:transparent;color:#566074;margin:2px 0;font-weight:650}.nav button.active,.nav button:hover{background:#f0f0ff;color:var(--blue)}.nav .navlabel{padding:10px 12px 4px;color:#9aa2b1;font-size:10px;font-weight:800;letter-spacing:1px}
+.panel h2{font-size:17px;margin:0 0 15px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.toolbar h2{margin:0}.search{max-width:260px}
+input,select,textarea{width:100%;border:1px solid #dfe3eb;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#8889ed;box-shadow:0 0 0 3px #eeeeff}label{display:block;font-size:12px;font-weight:750;color:#596477;margin:0 0 6px}.field{margin-bottom:13px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px}th{text-align:left;color:#8992a2;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:11px;border-bottom:1px solid var(--line)}td{padding:13px 11px;border-bottom:1px solid #f0f1f5}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.pill{font-size:11px;font-weight:750;padding:4px 8px;border-radius:20px;background:#f0f1f5;color:#687184}.pill.paid{background:#e8f7f0;color:#16865b}.pill.sent{background:#eef0ff;color:#5152c8}.pill.late{background:#fff0ed;color:#c04c3d}.empty{text-align:center;padding:35px;color:var(--muted)}
+.hidden{display:none!important}.modalback{position:fixed;inset:0;background:#11182777;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}.modal{background:#fff;border-radius:18px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 20px 70px #0003}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}.itemrow{display:grid;grid-template-columns:2fr .7fr .9fr 38px;gap:8px;margin-bottom:8px;align-items:end}.total{text-align:right;font-size:20px;font-weight:850;margin:15px 0}.note{font-size:12px;color:var(--muted);background:#f7f8fc;padding:11px;border-radius:10px}.template{background:#f8f8ff;border:1px solid #e8e8ff;padding:14px;border-radius:12px;margin:10px 0}.template p{margin:7px 0}.template button{margin-top:8px}.foot{color:#8b93a2;font-size:11px;text-align:center;margin:25px 0}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.nav{display:flex;overflow:auto}.nav .navlabel{display:none}.nav button{width:auto;white-space:nowrap}.hero{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){header{padding:0 15px}.wrap{padding:0 12px;margin:18px auto}.grid{gap:8px}.stat{padding:13px}.stat strong{font-size:20px}.formgrid{grid-template-columns:1fr}.itemrow{grid-template-columns:1fr 1fr}.itemrow input:first-child{grid-column:span 2}}
+@media print{header,.wrap,.modalhead,.actions,.note{display:none!important}#printArea{display:block!important}.printdoc{padding:35px;color:#111;font-family:Arial}.printdoc h1{font-size:28px}.printdoc table{min-width:0}.printdoc th,.printdoc td{border-bottom:1px solid #ddd}.printdoc .total{margin-top:30px}}
+</style></head>
+<body>
+<header><div class="brand">Devis<span>Zen</span><span class="tag">MVP GRATUIT</span></div><div class="muted" style="font-size:12px">Votre activité, plus simplement</div></header>
+<div class="wrap">
+ <div class="hero"><div><div class="eyebrow">Espace de travail</div><h1>Bonjour 👋</h1><p class="sub">Pilotez vos devis, factures et clients en quelques clics.</p></div><button onclick="openDoc()">＋ Nouveau document</button></div>
+ <div class="grid">
+  <div class="stat"><small>Chiffre d'affaires encaissé</small><strong id="revenue">0,00 €</strong><em>Factures payées</em></div>
+  <div class="stat"><small>En attente de paiement</small><strong id="pending">0,00 €</strong><em>À suivre</em></div>
+  <div class="stat"><small>Documents créés</small><strong id="doccount">0</strong><em>Devis et factures</em></div>
+  <div class="stat"><small>Clients enregistrés</small><strong id="clientcount">0</strong><em>Votre carnet d'adresses</em></div>
+ </div>
+ <div class="layout">
+  <aside class="nav">
+   <div class="navlabel">MENU</div>
+   <button class="active" data-page="dashboard" onclick="showPage('dashboard',this)">▦ Vue d'ensemble</button>
+   <button data-page="documents" onclick="showPage('documents',this)">▤ Devis & factures</button>
+   <button data-page="clients" onclick="showPage('clients',this)">♙ Clients</button>
+   <button data-page="assistant" onclick="showPage('assistant',this)">✦ Assistant commercial</button>
+   <div class="navlabel">PARAMÈTRES</div>
+   <button data-page="settings" onclick="showPage('settings',this)">⚙ Mon entreprise</button>
+  </aside>
+  <main>
+   <section id="page-dashboard" class="panel">
+    <div class="toolbar"><h2>Activité récente</h2><button class="secondary" onclick="showPage('documents')">Voir les documents</button></div>
+    <div id="recent"></div>
+   </section>
+   <section id="page-documents" class="panel hidden">
+    <div class="toolbar"><h2>Devis & factures</h2><button onclick="openDoc()">＋ Créer</button></div>
+    <div class="field"><input class="search" id="docSearch" placeholder="Rechercher un document..." oninput="renderDocs()"></div>
+    <div id="docTable"></div>
+   </section>
+   <section id="page-clients" class="panel hidden">
+    <div class="toolbar"><h2>Mes clients</h2><button onclick="openClient()">＋ Ajouter un client</button></div>
+    <div id="clientTable"></div>
+   </section>
+   <section id="page-assistant" class="panel hidden">
+    <h2>Assistant commercial</h2><p class="muted">Créez rapidement un message professionnel. Aucun compte IA ni abonnement externe requis.</p>
+    <div class="formgrid"><div class="field"><label>Type de message</label><select id="msgType"><option value="quote">Envoi d'un devis</option><option value="follow">Relance de devis</option><option value="payment">Relance de facture impayée</option><option value="thanks">Remerciement après prestation</option><option value="intro">Premier contact commercial</option></select></div><div class="field"><label>Prénom du client</label><input id="msgName" placeholder="Ex. Sophie"></div></div>
+    <div class="field"><label>Contexte (facultatif)</label><input id="msgContext" placeholder="Ex. devis pour rénovation d'une salle de bain"></div>
+    <button onclick="generateMessage()">Générer le message</button>
+    <div id="messageResult" class="template hidden"><div id="messageText"></div><button class="secondary" onclick="copyMessage()">Copier le message</button></div>
+   </section>
+   <section id="page-settings" class="panel hidden">
+    <h2>Mon entreprise</h2><p class="muted">Ces informations apparaîtront sur vos documents.</p>
+    <div class="formgrid">
+     <div class="field"><label>Nom de l'entreprise / votre nom</label><input id="bizName" placeholder="Mon entreprise"></div>
+     <div class="field"><label>Email</label><input id="bizEmail" placeholder="contact@exemple.be"></div>
+     <div class="field"><label>Téléphone</label><input id="bizPhone" placeholder="+32 ..."></div>
+     <div class="field"><label>Numéro d'entreprise / TVA</label><input id="bizVat" placeholder="BE 0123.456.789"></div>
+    </div>
+    <div class="field"><label>Adresse</label><textarea id="bizAddress" rows="2" placeholder="Rue, code postal, ville, pays"></textarea></div>
+    <button onclick="saveSettings()">Enregistrer mes informations</button>
+    <p class="note" style="margin-top:16px">Important : DevisZen est un outil de gestion simplifié. Vérifiez les obligations légales et fiscales applicables à votre pays avant d'émettre des documents officiels. Ce MVP ne garantit pas la conformité comptable ou fiscale.</p>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+    <h2>Mes données</h2><div class="actions"><button class="secondary" onclick="exportData()">Exporter mes données (JSON)</button><button class="danger" onclick="resetData()">Tout effacer</button></div>
+   </section>
+  </main>
+ </div>
+ <div class="foot">DevisZen MVP · Données enregistrées dans ce navigateur · Pensez à exporter régulièrement une sauvegarde.</div>
+</div>
+<div id="modalHost"></div><div id="printArea" class="hidden"></div>
+<script>
+const KEY='deviszen_mvp_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"clients":[],"docs":[],"settings":{}}');
+let currentMessage='';
+const money=n=>new Intl.NumberFormat('fr-BE',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function showPage(p,btn){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');if(p==='documents')renderDocs();if(p==='clients')renderClients()}
+function renderAll(){let paid=db.docs.filter(d=>d.type==='Facture'&&d.status==='Payée').reduce((s,d)=>s+d.total,0),pending=db.docs.filter(d=>d.type==='Facture'&&d.status!=='Payée').reduce((s,d)=>s+d.total,0);document.getElementById('revenue').textContent=money(paid);document.getElementById('pending').textContent=money(pending);document.getElementById('doccount').textContent=db.docs.length;document.getElementById('clientcount').textContent=db.clients.length;renderRecent();renderDocs();renderClients();loadSettings()}
+function renderRecent(){let ds=[...db.docs].reverse().slice(0,5);document.getElementById('recent').innerHTML=ds.length?tableDocs(ds):'<div class="empty">Aucun document pour le moment.<br>Créez votre premier devis ou facture.</div>'}
+function tableDocs(ds){return '<div class="tablewrap"><table><thead><tr><th>Document</th><th>Client</th><th>Date</th><th>Montant</th><th>Statut</th><th></th></tr></thead><tbody>'+ds.map(d=>`<tr><td><b>${esc(d.number)}</b><br><span class="muted">${d.type}</span></td><td>${esc(d.clientName)}</td><td>${esc(d.date)}</td><td><b>${money(d.total)}</b></td><td><span class="pill ${d.status==='Payée'?'paid':d.status==='Envoyé'?'sent':d.status==='En retard'?'late':''}">${esc(d.status)}</span></td><td><button class="ghost" onclick="printDoc('${d.id}')">Voir</button></td></tr>`).join('')+'</tbody></table></div>'}
+function renderDocs(){let q=(document.getElementById('docSearch')?.value||'').toLowerCase();let ds=[...db.docs].reverse().filter(d=>(d.number+' '+d.clientName+' '+d.type).toLowerCase().includes(q));document.getElementById('docTable').innerHTML=ds.length?tableDocs(ds):'<div class="empty">Aucun document trouvé.</div>'}
+function renderClients(){let el=document.getElementById('clientTable');if(!db.clients.length){el.innerHTML='<div class="empty">Aucun client. Ajoutez votre premier contact.</div>';return}el.innerHTML='<div class="tablewrap"><table><thead><tr><th>Client</th><th>Email</th><th>Téléphone</th><th></th></tr></thead><tbody>'+db.clients.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.email)}</td><td>${esc(c.phone)}</td><td><button class="danger" onclick="deleteClient('${c.id}')">Supprimer</button></td></tr>`).join('')+'</tbody></table></div>'}
+function openClient(){modal(`<div class="modalhead"><h2>Ajouter un client</h2><button class="ghost" onclick="closeModal()">✕</button></div><form onsubmit="addClient(event)"><div class="field"><label>Nom / entreprise *</label><input name="name" required></div><div class="formgrid"><div class="field"><label>Email</label><input name="email" type="email"></div><div class="field"><label>Téléphone</label><input name="phone"></div></div><div class="field"><label>Adresse</label><textarea name="address" rows="2"></textarea></div><button>Enregistrer le client</button></form>`)}
+function addClient(e){e.preventDefault();let f=new FormData(e.target);db.clients.push({id:crypto.randomUUID(),name:f.get('name'),email:f.get('email'),phone:f.get('phone'),address:f.get('address')});closeModal();save()}
+function deleteClient(id){if(confirm('Supprimer ce client ?')){db.clients=db.clients.filter(c=>c.id!==id);save()}}
+function openDoc(){if(!db.clients.length){if(confirm('Ajoutez d’abord un client. Voulez-vous le faire maintenant ?'))openClient();return}
+let opts=db.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+modal(`<div class="modalhead"><h2>Nouveau document</h2><button class="ghost" onclick="closeModal()">✕</button></div>
+<form id="docForm" onsubmit="createDoc(event)"><div class="formgrid"><div class="field"><label>Type</label><select name="type"><option>Devis</option><option>Facture</option></select></div><div class="field"><label>Client</label><select name="client" required>${opts}</select></div><div class="field"><label>Date</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}" required></div><div class="field"><label>Statut</label><select name="status"><option>Brouillon</option><option>Envoyé</option><option>Payée</option><option>En retard</option></select></div></div>
+<label>Prestations / produits</label><div id="items"><div class="itemrow"><input placeholder="Description" class="desc" required><input type="number" min="0" step=".01" placeholder="Qté" class="qty" value="1" required><input type="number" min="0" step=".01" placeholder="Prix HT" class="price" required><button type="button" class="danger" onclick="this.parentElement.remove();calcTotal()">×</button></div></div><button type="button" class="secondary" onclick="addItem()">＋ Ajouter une ligne</button><div class="total">Total : <span id="docTotal">0,00 €</span></div><div class="field"><label>Note / conditions (facultatif)</label><textarea name="notes" rows="2"></textarea></div><button type="submit">Créer le document</button></form>`);
+calcTotal();
+}
+function addItem(){document.getElementById('items').insertAdjacentHTML('beforeend',`<div class="itemrow"><input placeholder="Description" class="desc" required><input type="number" min="0" step=".01" placeholder="Qté" class="qty" value="1" required><input type="number" min="0" step=".01" placeholder="Prix HT" class="price" required><button type="button" class="danger" onclick="this.parentElement.remove();calcTotal()">×</button></div>`);document.querySelectorAll('#items input').forEach(x=>x.oninput=calcTotal)}
+function calcTotal(){let t=0;document.querySelectorAll('#items .itemrow').forEach(r=>t+=(Number(r.querySelector('.qty').value)||0)*(Number(r.querySelector('.price').value)||0));let el=document.getElementById('docTotal');if(el)el.textContent=money(t)}
+function createDoc(e){e.preventDefault();let f=new FormData(e.target),client=db.clients.find(c=>c.id===f.get('client'));let items=[...document.querySelectorAll('#items .itemrow')].map(r=>({desc:r.querySelector('.desc').value,qty:Number(r.querySelector('.qty').value),price:Number(r.querySelector('.price').value)}));if(!items.length)return alert('Ajoutez au moins une ligne.');let total=items.reduce((s,x)=>s+x.qty*x.price,0);let prefix=f.get('type')==='Devis'?'DEV':'FAC';let count=db.docs.filter(d=>d.type===f.get('type')).length+1;db.docs.push({id:crypto.randomUUID(),number:prefix+'-'+String(count).padStart(4,'0'),type:f.get('type'),clientName:client.name,clientEmail:client.email,clientAddress:client.address,date:f.get('date'),status:f.get('status'),items,total,notes:f.get('notes')});closeModal();save();showPage('documents',document.querySelector('[data-page="documents"]'))}
+function printDoc(id){let d=db.docs.find(x=>x.id===id),s=db.settings;let tax=s.bizVat?`<p>N° entreprise / TVA : ${esc(s.bizVat)}</p>`:'';document.getElementById('printArea').innerHTML=`<div class="printdoc"><h1>${esc(d.type)} ${esc(d.number)}</h1><div style="display:flex;justify-content:space-between;gap:30px"><div><h3>${esc(s.bizName||'Votre entreprise')}</h3><p>${esc(s.bizAddress||'')}</p><p>${esc(s.bizEmail||'')} · ${esc(s.bizPhone||'')}</p>${tax}</div><div><h3>Client</h3><p>${esc(d.clientName)}</p><p>${esc(d.clientAddress||'')}</p><p>${esc(d.clientEmail||'')}</p><p>Date : ${esc(d.date)}</p></div></div><table><thead><tr><th>Description</th><th>Quantité</th><th>Prix unitaire</th><th>Total</th></tr></thead><tbody>${d.items.map(i=>`<tr><td>${esc(i.desc)}</td><td>${i.qty}</td><td>${money(i.price)}</td><td>${money(i.qty*i.price)}</td></tr>`).join('')}</tbody></table><div class="total">Total HT : ${money(d.total)}</div><p>${esc(d.notes||'')}</p><p style="margin-top:55px;color:#666;font-size:11px">Document généré avec DevisZen. Vérifiez les mentions légales et fiscales requises avant utilisation.</p></div>`;window.print()}
+function modal(content){document.getElementById('modalHost').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal">${content}</div></div>`}
+function closeModal(){document.getElementById('modalHost').innerHTML=''}
+function generateMessage(){let type=document.getElementById('msgType').value,n=document.getElementById('msgName').value.trim()||'Bonjour',c=document.getElementById('msgContext').value.trim(),intro=`${n},`;let bodies={quote:`Veuillez trouver ci-joint le devis${c?' concernant '+c:''}. Je reste à votre disposition si vous avez des questions ou souhaitez ajuster certains éléments.`,follow:`Je me permets de revenir vers vous au sujet du devis${c?' concernant '+c:''}. Avez-vous eu le temps de l’étudier ? Je reste disponible pour en discuter.`,payment:`Sauf erreur de notre part, la facture${c?' relative à '+c:''} semble toujours en attente de règlement. Pourriez-vous vérifier de votre côté ? Si le paiement a déjà été effectué, ne tenez pas compte de ce message.`,thanks:`Merci pour votre confiance${c?' concernant '+c:''}. Ce fut un plaisir de travailler avec vous. N’hésitez pas à me recontacter pour vos prochains besoins.`,intro:`Je me permets de vous contacter pour vous présenter mes services${c?' : '+c:''}. Je serais ravi d’échanger avec vous sur vos besoins et de voir comment je pourrais vous aider.`};currentMessage=`Objet : ${({quote:'Votre devis',follow:'Suivi de votre devis',payment:'Rappel de paiement',thanks:'Merci pour votre confiance',intro:'Présentation de mes services'})[type]}\n\n${intro}\n\n${bodies[type]}\n\nBien cordialement,\n${db.settings.bizName||'Votre nom'}`;document.getElementById('messageText').textContent=currentMessage;document.getElementById('messageResult').classList.remove('hidden')}
+function copyMessage(){navigator.clipboard?.writeText(currentMessage).then(()=>alert('Message copié !')).catch(()=>alert(currentMessage))}
+function saveSettings(){db.settings={bizName:bizName.value,bizEmail:bizEmail.value,bizPhone:bizPhone.value,bizVat:bizVat.value,bizAddress:bizAddress.value};save();alert('Informations enregistrées.')}
+function loadSettings(){let s=db.settings;['bizName','bizEmail','bizPhone','bizVat','bizAddress'].forEach(k=>{let e=document.getElementById(k);if(e&&document.activeElement!==e)e.value=s[k]||''})}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='deviszen-sauvegarde.json';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('Cette action supprimera tous vos clients et documents de ce navigateur. Continuer ?')){db={clients:[],docs:[],settings:{}};save()}}
+renderAll();
+</script></body></html>
